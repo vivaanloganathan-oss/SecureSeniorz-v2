@@ -1,0 +1,66 @@
+*{box-sizing:border-box}
+body,h1,h2,h3,fieldset{margin:0}
+.site{--bg:#f3f7fe;--paper:white;--ink:#132946;--muted:#455a73;--blue:#1445cb;--line:#ced9e9;--action:#1649d8;--on:white;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.large{font-size:22px}
+.dark{--bg:black;--paper:#111;--ink:white;--muted:white;--blue:#ffec62;--line:white;--action:#ffec62;--on:black}
+.wrap{width:min(1180px,92%);margin:auto}
+header,#learn,#check,textarea,input,button{background:var(--paper);color:inherit}
+header{border-bottom:1px solid var(--line);position:relative}
+.top,.brand,nav,.tools,button,.help,.tag,.notice,.row{display:flex;align-items:center;gap:10px}
+.top,.row{justify-content:space-between}
+.top{min-height:86px}
+.brand{font-size:1.38em;letter-spacing:-.04em;font-weight:800;color:var(--blue)}
+nav{gap:2em;font-weight:600}
+a{color:var(--blue)}
+header a,.help{text-decoration:none}
+nav a{color:inherit}
+a:hover,.example{text-decoration:underline}
+button,input,textarea{font:inherit;border:1px solid var(--line);border-radius:12px}
+button{cursor:pointer;justify-content:center;font-weight:650;min-height:46px}
+button:hover,button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:var(--bg)}
+button:disabled{cursor:wait}
+.tools button{width:46px}
+.menu{display:none}
+.hero{display:grid;grid-template-columns: .94fr 1.06fr;gap:6%;align-items:center;padding:60px 0}
+.tag{color:var(--blue);font-weight:700}
+h1{font:700 4.4em/1.02 Georgia,serif;letter-spacing:-.05em;margin:20px 0}
+em{color:var(--blue)}
+p,article,legend,small{color:var(--muted)}
+.hero section:first-child p{font-size:1.14em}
+.help,.primary{background:var(--action);color:var(--on);padding:14px 22px;border-radius:12px}
+.help{background:var(--paper);color:var(--blue);border:1px solid var(--blue);width:fit-content;font-weight:700}
+.people{display:block;width:100%;height:180px;object-fit:cover;object-position:center 39%;border-radius:22px;margin-top:28px}
+#check{padding:36px;border-radius:26px;box-shadow:0 16px 55px #15477913;border:1px solid var(--line)}
+h2{font-size:1.85em;letter-spacing:-.04em;line-height:1.2;margin-bottom:10px}
+fieldset,legend{padding:0;border:none;min-width:0}
+.tabs,.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.tabs button{flex-direction:column;font-size:.92em;padding:14px 2px;gap:5px}
+.tabs button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--blue)}
+label{font-weight:650}
+textarea,input{display:block;width:100%;padding:14px;margin-top:10px;resize:vertical}
+textarea::placeholder{color:var(--muted)}
+.example{font-size:.93em;background:none;border:none;color:var(--blue);padding:0}
+.notice{align-items:flex-start;font-size:.9em}
+svg{flex:none}
+.primary{width:100%;border:none;font-size:1.1em}
+.primary:hover{background:var(--action);color:var(--on);filter:brightness(.88)}
+.result,article{background:var(--bg);border-radius:16px;padding:22px;margin-top:16px}
+#learn,#help{padding:55px 0}
+.cards{gap:22px}
+article svg{color:var(--blue);width:32px;height:32px}
+h3{color:var(--ink);margin:.5em 0}
+footer{text-align:center;background:var(--paper);padding:30px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:1100px){
+.hero{gap:3%}h1{font-size:3.6em}#check{padding:22px}
+nav{display:none}nav.open{display:flex;position:absolute;top:100%;left:0;background:var(--paper);width:100%;flex-direction:column;gap:20px;padding:24px;z-index:1}.menu{display:flex}
+}
+@media(max-width:920px){
+.hero,.cards{display:block}.wrap{max-width:630px}.people{display:none}.hero{padding:28px 0}.help{margin-bottom:24px}.brand{font-size:20px}
+}
+@media(max-width:540px){
+.top{min-height:72px;flex-wrap:wrap;gap:2px}.tools{gap:3px}.tools button{width:41px}.brand{font-size:17px;gap:4px}.brand img{width:32px;height:auto}
+h1{font-size:2.75em;margin:12px 0}.hero section:first-child p{font-size:1em;margin:12px 0}.tag{font-size:.9em}
+#check{padding:16px}.tabs{gap:4px;display:flex;flex-wrap:wrap}.tabs button{flex:auto;font-size:.84em;padding:10px 4px}
+h2{font-size:1.45em}.help{padding:10px;font-size:.95em}
+}
