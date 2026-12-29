@@ -1318,9 +1318,9 @@ export default function ResourcesPage() {
           <section className="py-12 flex-1">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center mb-12">
-                <h2 className="text-4xl font-bold text-gray-900 mb-4">Latest Fraud Prevention News</h2>
+                <h2 className="text-4xl font-bold text-gray-900 mb-4">Fraud prevention archive</h2>
                 <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                  Stay informed with the latest fraud alerts, scam warnings, and protection updates from trusted sources
+                  Historical examples. Visit the FTC consumer alerts section on the homepage for recent warnings.
                 </p>
               </div>
 

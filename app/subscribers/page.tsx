@@ -1,5 +1,6 @@
 
 'use client';
+import {database} from '@/components/client';
 
 import { useState, useEffect } from 'react';
 import Header from '@/components/Header';
@@ -20,9 +21,12 @@ export default function Subscribers() {
 
   const fetchSubscribers = async () => {
     try {
+      const {data:{session}}=await database().auth.getSession();
+      if(!session || session.user.app_metadata.role!=="admin"){window.location.replace("/account");return}
       const response = await fetch('' + process.env.NEXT_PUBLIC_SUPABASE_URL + '/functions/v1/newsletter-subscribe', {
         method: 'GET',
         headers: {
+          Authorization: "Bearer "+session.access_token,
           apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
         }
       });

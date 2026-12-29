@@ -19,3 +19,9 @@ The frontend depends on existing hosted Supabase functions ai-scam-detector, cha
 ## Detector checks
 
 Check on this device uses message patterns, URL normalization, registrable-domain comparison, known brand checks and a local QR decoder. It does not visit submitted addresses. The optional sender, known site and QR fields are used locally only. The AI button sends the message or selected media. If the model returns LOW and local text flags are present the combined rating becomes MEDIUM with an explanation. These are heuristics and can produce both false positives and misses. Audio is evaluated by transcript, without speaker verification.
+
+## V2 backend
+
+The browser uses the new project's **publishable** key by default. If replacing projects, update the public defaults, local variables and edge key checks together. Only the public key belongs in the client. The AI functions require OPENAI_API_KEY in Supabase Edge Function Secrets. Each project has a shared allowance of 60 AI calls and 60 subscription attempts per hour. Tune these limits and add abuse protection before promotion. Use the Supabase Auth URL configuration to allow the deployed /account return URL.
+
+The member center supports password authentication, newsletter enrollment, private category reports and moderated tips. No newsletter delivery service is configured. Approve tips manually after review. For subscriber access both the server password and a signed-in Supabase administrator with app_metadata.role set to admin are required. Keep the password unset until needed. The original demo remains separate. State statistics are simulated. The resources archives use static data.

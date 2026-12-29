@@ -66,8 +66,7 @@ export default function FraudShieldWidget() {
     }, 100);
 
     try {
-      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://xyslcwovwcrpbjybgchk.supabase.co';
-      const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 
       const response = await fetch(`${supabaseUrl}/functions/v1/chatgpt-assistant`, {
         method: 'POST',

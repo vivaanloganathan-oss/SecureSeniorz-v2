@@ -84,7 +84,7 @@ export default function ScamWatchPage() {
       });
 
       const data = await response.json();
-      console.log('Response data:', data);
+      if (!response.ok || !data.reply) throw Error('Chat is unavailable');
 
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
