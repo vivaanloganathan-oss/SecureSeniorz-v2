@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.enlarged header .xl\:flex{display:none}
+.enlarged header .xl\:hidden{display:block}
+.contrast-mode body,.contrast-mode body :where(header,footer,main,section,div,article,nav,p,h1,h2,h3,h4,span,strong,em,li,label,fieldset,input,textarea,i){color:white!important;background:#080808!important;border-color:white!important}
+.contrast-mode body :is(a,button),.contrast-mode body :is(a,button) *{background:#080808!important;color:#fff36c!important;text-decoration:underline}
+.contrast-mode button{border:1px solid white}
+.contrast-mode button[aria-pressed=true],.contrast-mode button[aria-pressed=true] *{color:black!important;background:#fff36c!important}
+.contrast-mode textarea::placeholder{color:white}
+.contrast-mode :focus-visible{outline-color:cyan}

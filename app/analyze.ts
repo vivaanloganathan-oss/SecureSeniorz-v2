@@ -1,3 +1,4 @@
+import {inspect} from './signals'
 export interface AnalysisResult {
   riskLevel: 'HIGH' | 'MEDIUM' | 'LOW';
   summary: string;
@@ -22,8 +23,16 @@ export async function analyze(requestBody: {text?: string; image?: string; audio
       const data = await response.json();
 
       if (!response.ok || !['HIGH','MEDIUM','LOW'].includes(data.riskLevel) ||
-          !Array.isArray(data.indicators) || !Array.isArray(data.recommendations)) {
+          typeof data.summary!=='string' || ![data.indicators,data.recommendations].every(items=>Array.isArray(items)&&items.every(v=>typeof v==='string'))) {
         throw new Error('Unable to check this content')
+      }
+      if(requestBody.text){
+        const local=inspect(requestBody.text).warnings
+        data.indicators=[...local.map(w=>'On-device check • '+w),...data.indicators]
+        if(local.length && data.riskLevel==='LOW'){
+          data.summary='Local checks found warning signs despite a low AI rating. Verify independently. '+data.summary
+          data.riskLevel='MEDIUM'
+        }
       }
       return data
 }

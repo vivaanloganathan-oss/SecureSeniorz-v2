@@ -1,5 +1,5 @@
 {
-  "compilerOptions": {
+  "compilerOptions": { "paths":{"@/*":["./*"]},
     "target": "ES2017",
     "lib": [
       "dom",
